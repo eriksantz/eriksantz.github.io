@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Rosto — análise local</title>
+  <link rel="stylesheet" href="static/app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Rosto, início">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>rosto<span class="brand-dot">.</span></span>
+    </a>
+    <span class="privacy"><span class="privacy-dot"></span> Processamento local</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">FERRAMENTA DE ANÁLISE</p>
+        <h1>Reconhecimento facial,<br class="desktop-break"> sem complicação.</h1>
+        <p class="intro-copy">Detecte rostos, compare com referências cadastradas e salve os resultados neste dispositivo.</p>
+      </div>
+      <p class="disclaimer">Uma correspondência é apenas uma estimativa — não confirma a identidade de ninguém.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel camera-panel" aria-labelledby="camera-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / ANÁLISE</p>
+            <h2 id="camera-title">Visualizador</h2>
+          </div>
+          <span id="camera-status" class="live-status"><span></span> Câmera desligada</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="video" autoplay muted playsinline hidden></video>
+          <img id="uploaded-image" alt="Imagem selecionada para análise" hidden>
+          <canvas id="overlay" aria-label="Marcações dos rostos detectados"></canvas>
+          <div id="empty-state" class="empty-state">
+            <span class="camera-icon" aria-hidden="true">◉</span>
+            <p>Ative a câmera ou escolha uma imagem</p>
+            <small>JPG, PNG ou WEBP · até 12 MB</small>
+          </div>
+          <span id="frame-count" class="frame-count" hidden></span>
+        </div>
+
+        <div class="controls">
+          <button id="start-camera" class="button button-dark" type="button">Ativar câmera</button>
+          <button id="switch-camera" class="button button-light" type="button" hidden>Trocar câmera</button>
+          <label class="button button-light file-button" for="image-input">Escolher imagem</label>
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button id="stop-camera" class="button button-light" type="button" hidden>Parar câmera</button>
+        </div>
+
+        <div id="result" class="result" role="status" aria-live="polite">
+          <span class="result-indicator"></span>
+          <span id="result-text">Aguardando uma imagem</span>
+        </div>
+        <div class="result-actions">
+          <a id="download-result" class="text-button" download="resultado.jpg" hidden>↓ Baixar imagem analisada</a>
+          <button id="clear-image" class="text-button" type="button" hidden>Limpar imagem</button>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel settings-panel" aria-labelledby="settings-title">
+          <p class="eyebrow">02 / AJUSTES</p>
+          <h2 id="settings-title">Comparação</h2>
+          <label class="range-label" for="tolerance">
+            <span>Distância máxima</span>
+            <output id="tolerance-value" for="tolerance">0.60</output>
+          </label>
+          <input id="tolerance" type="range" min="0.3" max="0.9" step="0.01" value="0.60">
+          <div class="range-ends"><span>Mais rigorosa</span><span>Mais flexível</span></div>
+          <p class="helper">Distâncias menores indicam maior semelhança. Ajuste conforme os resultados.</p>
+          <div class="divider"></div>
+          <button id="enroll-toggle" class="button button-accent full-width" type="button">+ Cadastrar rosto</button>
+          <form id="enroll-form" hidden>
+            <label for="person-name">Nome fictício</label>
+            <input id="person-name" name="name" type="text" maxlength="40" placeholder="Ex.: Alex" required>
+            <label class="consent">
+              <input id="consent" type="checkbox" required>
+              <span>A pessoa autorizou o uso da imagem neste experimento.</span>
+            </label>
+            <button id="enroll-submit" class="button button-dark full-width" type="submit">Capturar e cadastrar</button>
+            <p id="enroll-message" class="helper" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel people-panel" aria-labelledby="people-title">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">03 / REFERÊNCIAS</p>
+              <h2 id="people-title">Cadastros <span id="people-count" class="count">0</span></h2>
+            </div>
+            <span class="local-tag">SÓ NESTE DISPOSITIVO</span>
+          </div>
+          <ul id="people-list" class="people-list">
+            <li class="empty-list">Nenhum rosto cadastrado.</li>
+          </ul>
+          <p class="helper privacy-note">Descritores faciais ficam neste navegador. Não são enviados a um servidor.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer>Protótipo acadêmico · Uma correspondência é uma estimativa, não uma confirmação de identidade.</footer>
+  </main>
+</body>
+</html>
